@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script>
+      const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+      if (!currentUser) {
+        window.location.href = "login.html"; // Redirect to login if not logged in
+      }
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React Shopping Cart</title>
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="A simple shopping cart prototype using React and modern web technologies." />
+    <link rel="stylesheet" type="text/css" href="%PUBLIC_URL%/normalize.css" />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-left: 20px;
+      }
+
+      .logo {
+        width: 350px;
+        display: block;
+        margin: 20px auto;
+      }
+
+      .logout-btn {
+        position: fixed;
+        top: 15px;
+        left: 10px;
+        background: none;
+        border: none;
+        cursor: pointer;
+      }
+
+      #root {
+        width: 100%;
+        margin-left: 10px;
+      }
+
+      .welcome {
+        font-size: 1.2rem;
+        color: #333;
+        margin-left: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <img src="shop.png" alt="Shop Logo" class="logo" />
+    <div class="welcome" id="welcomeMessage"></div>
+
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+
+    <script>
+      
+      function logout() {
+        localStorage.removeItem("currentUser");
+        window.location.href = "login.html";
+      }
+    </script>
+
+    <button class="logout-btn" onclick="logout()">
+      <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 17l5-5m0 0l-5-5m5 5H3"></path>
+        <path d="M21 12a9 9 0 1 1-9-9"></path>
+      </svg>
+    </button>
+  </body>
+</html>

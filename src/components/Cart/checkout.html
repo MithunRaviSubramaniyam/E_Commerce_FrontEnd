@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #f5f5f5;
+        }
+        .container {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            width: 350px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        h2 {
+            margin-bottom: 15px;
+        }
+        .order-summary {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+        .order-summary p {
+            margin: 5px 0;
+        }
+        .total {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .pay-button {
+            width: 100%;
+            padding: 12px;
+            background: #000;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+            font-size: 16px;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+        .pay-button:hover {
+            background: #444;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Checkout</h2>
+        <div class="order-summary">
+            <p>Items: <span id="itemsCount">0</span></p>
+            <p>Subtotal: ₹ <span id="subtotal">0.00</span></p>
+            <p class="total">Total: ₹ <span id="total">0.00</span></p>
+        </div>
+        <button class="pay-button" onclick="completePayment()">Proceed to Pay</button>
+    </div>
+
+    <script>
+        // Retrieve cart details from localStorage
+        const totalPrice = localStorage.getItem("cartTotal") || "0.00";
+        const productQuantity = localStorage.getItem("cartQuantity") || "0";
+
+        document.getElementById("itemsCount").innerText = productQuantity;
+        document.getElementById("subtotal").innerText = totalPrice;
+        document.getElementById("total").innerText = totalPrice;
+
+        function completePayment() {
+            alert("Payment successful! Thank you for your purchase.");
+            localStorage.removeItem("cartTotal");
+            localStorage.removeItem("cartQuantity");
+            window.location.href = "index.html"; // Redirect to home or order confirmation
+        }
+    </script>
+</body>
+</html>
